@@ -20,6 +20,7 @@ jobs:
       TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
       GOTIFY_URL: ${{ secrets.GOTIFY_URL }}
       GOTIFY_APP_TOKEN: ${{ secrets.GOTIFY_APP_TOKEN }}
+      BARK_URL: ${{ secrets.BARK_URL }}
     runs-on: ubuntu-latest
 
     steps:
