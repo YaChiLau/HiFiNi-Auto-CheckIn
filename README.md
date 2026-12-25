@@ -11,6 +11,8 @@
 
 ## 🚀 快速开始
 
+2026-12-25 已更新 最新一次运行卡在 Set up JDK 8（未进入签到阶段）。​只需在 workflow 中把 distribution: 'temurin' 改为 'zulu' 并重跑
+
 ### 1. Fork 项目
 
 点击 [Fork](https://github.com/anduinnn/HiFiNi-Auto-CheckIn) 到自己的仓库。
