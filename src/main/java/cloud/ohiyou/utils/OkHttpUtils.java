@@ -3,9 +3,11 @@ package cloud.ohiyou.utils;
 import cloud.ohiyou.constant.HifiniConstants;
 import okhttp3.Dispatcher;
 import okhttp3.OkHttpClient;
+import okhttp3.Protocol;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Collections;
 import java.util.concurrent.*;
 
 /**
@@ -64,6 +66,10 @@ public final class OkHttpUtils {
         );
 
         return new OkHttpClient.Builder()
+                // 强制 HTTP/1.1，避免 GitHub Actions 下与站点 HTTP/2 握手出现 PROTOCOL_ERROR
+                .protocols(Collections.singletonList(Protocol.HTTP_1_1))
+                // 自动处理站点 _guard/auto.js 风控验证
+                .addInterceptor(new GuardChallengeInterceptor())
                 .dispatcher(new Dispatcher(executor))
                 .connectTimeout(HifiniConstants.DEFAULT_CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .readTimeout(HifiniConstants.DEFAULT_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
