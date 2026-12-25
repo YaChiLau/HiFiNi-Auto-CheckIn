@@ -65,6 +65,11 @@ public class PushStrategyFactory {
                         && StringUtils.isNotBlank(config.getTgChatId()),
                 () -> new TelegramPushStrategy(client));
 
+        // Bark
+        registerIfConfigured(strategies,
+                config.getBarkUrl(),
+                () -> new BarkPushStrategy(client));
+
         logEnabledPlatforms(strategies);
         return strategies;
     }
