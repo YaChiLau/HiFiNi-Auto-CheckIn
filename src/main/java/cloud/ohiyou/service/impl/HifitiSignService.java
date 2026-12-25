@@ -42,12 +42,14 @@ public class HifitiSignService implements ISignService {
                     MediaType.get("application/x-www-form-urlencoded; charset=UTF-8"));
 
             Request request = new Request.Builder()
-                    .url(HifiniConstants.SIGN_URL)
+                    .url(HifiniConstants.HIFITI_SIGN_URL)
                     .post(emptyBody)
                     .addHeader("Cookie", cookie)
                     .addHeader("User-Agent", userAgent)
                     .addHeader("X-Requested-With", "XMLHttpRequest")
-                    .addHeader("Referer", HifiniConstants.SIGN_URL)
+                    .addHeader("Referer", HifiniConstants.HIFITI_SIGN_URL)
+                    .addHeader("Accept", "application/json, text/javascript, */*; q=0.01")
+                    .addHeader("Accept-Language", "zh-CN,zh;q=0.9,en;q=0.8")
                     .build();
 
             try (Response response = client.newCall(request).execute()) {
@@ -57,6 +59,11 @@ public class HifitiSignService implements ISignService {
 
                 String responseBody = ResponseUtils.readResponse(response);
                 logger.info("签到响应内容: {}", responseBody);
+                // 兜底：若返回风控页面、登录跳转页等非 JSON 内容，给出明确提示
+                if (!responseBody.trim().startsWith("{")) {
+                    logger.warn("HiFiTi 签到接口返回非 JSON 内容，疑似被站点风控拦截或 Cookie 已失效: {}", responseBody);
+                    return new SignResultVO(2, "签到接口返回非 JSON 内容，疑似被风控拦截或 Cookie 已失效");
+                }
                 return JSON.parseObject(responseBody, SignResultVO.class);
             }
         } catch (Exception e) {
@@ -84,11 +91,11 @@ public class HifitiSignService implements ISignService {
             String userAgent = getRandomUserAgent();
 
             Request request = new Request.Builder()
-                    .url(HifiniConstants.USER_INFO_URL)
+                    .url(HifiniConstants.HIFITI_USER_INFO_URL)
                     .get()
                     .addHeader("Cookie", cookie)
                     .addHeader("User-Agent", userAgent)
-                    .addHeader("Referer", HifiniConstants.BASE_URL + "/")
+                    .addHeader("Referer", HifiniConstants.HIFITI_BASE_URL + "/")
                     .build();
 
             try (Response response = client.newCall(request).execute()) {
@@ -118,11 +125,11 @@ public class HifitiSignService implements ISignService {
             String userAgent = getRandomUserAgent();
 
             Request request = new Request.Builder()
-                    .url(HifiniConstants.SIGN_URL)
+                    .url(HifiniConstants.HIFITI_SIGN_URL)
                     .get()
                     .addHeader("Cookie", cookie)
                     .addHeader("User-Agent", userAgent)
-                    .addHeader("Referer", HifiniConstants.BASE_URL + "/")
+                    .addHeader("Referer", HifiniConstants.HIFITI_BASE_URL + "/")
                     .build();
 
             try (Response response = client.newCall(request).execute()) {
