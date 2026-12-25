@@ -11,8 +11,6 @@
 
 ## 🚀 快速开始
 
-2026-12-25 已更新签到失败原因
-
 ### 1. Fork 项目
 
 点击 [Fork](https://github.com/anduinnn/HiFiNi-Auto-CheckIn) 到自己的仓库。
@@ -92,3 +90,6 @@
 # ✨ Thanks for using HiFiNi-Auto-CheckIn！
 
 如果觉得项目有帮助，欢迎 ⭐️Star 支持！
+
+2026-12-25 已更新签到失败原因
+
