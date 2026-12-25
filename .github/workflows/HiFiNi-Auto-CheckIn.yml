@@ -21,6 +21,8 @@ jobs:
       GOTIFY_URL: ${{ secrets.GOTIFY_URL }}
       GOTIFY_APP_TOKEN: ${{ secrets.GOTIFY_APP_TOKEN }}
       BARK_URL: ${{ secrets.BARK_URL }}
+      BARK_GROUP: ${{ secrets.BARK_GROUP }}
+      BARK_GROUP_BY_STATUS: ${{ secrets.BARK_GROUP_BY_STATUS }}
     runs-on: ubuntu-latest
 
     steps:
