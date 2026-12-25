@@ -17,6 +17,8 @@ public class EnvConfig {
     private final String gotifyUrl;
     private final String gotifyAppToken;
     private final String barkUrl;
+    private final String barkGroup;
+    private final String barkGroupByStatus;
 
 
     private EnvConfig() {
@@ -31,6 +33,8 @@ public class EnvConfig {
         gotifyUrl = System.getenv("GOTIFY_URL");
         gotifyAppToken = System.getenv("GOTIFY_APP_TOKEN");
         barkUrl = System.getenv("BARK_URL");
+        barkGroup = System.getenv("BARK_GROUP");
+        barkGroupByStatus = System.getenv("BARK_GROUP_BY_STATUS");
     }
 
     public static EnvConfig get() {
