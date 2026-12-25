@@ -16,6 +16,7 @@ public class EnvConfig {
     private final String tgBotToken;
     private final String gotifyUrl;
     private final String gotifyAppToken;
+    private final String barkUrl;
 
 
     private EnvConfig() {
@@ -29,6 +30,7 @@ public class EnvConfig {
         tgChatId = System.getenv("TG_CHAT_ID");
         gotifyUrl = System.getenv("GOTIFY_URL");
         gotifyAppToken = System.getenv("GOTIFY_APP_TOKEN");
+        barkUrl = System.getenv("BARK_URL");
     }
 
     public static EnvConfig get() {
